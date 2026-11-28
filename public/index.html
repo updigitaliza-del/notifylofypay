@@ -9,6 +9,13 @@
 <p id="hint">Permita os alertas para receber as próximas vendas simuladas.</p>
 <button class="primary" id="subscribe">Ativar notificações</button> <button id="sound">Ativar som de venda ♪</button>
 <p class="note">O toque personalizado funciona com o app aberto. Em segundo plano, o aparelho controla o som.</p></section>
+<section class="card"><h2>Meus alertas</h2><form id="personal">
+<label>Valor da venda (R$)<input id="price" type="number" inputmode="decimal" min="0.01" max="9999999.99" step="0.01" value="97.00" required></label>
+<label>Tocar a cada (minutos)<input id="minutes" type="number" inputmode="numeric" min="1" max="10080" value="5" required></label>
+<label>Receber alertas<select id="delivery"><option value="local">Com o app aberto</option><option value="push">Mesmo com a tela bloqueada (push)</option></select></label>
+<div><button class="primary">Salvar intervalo</button></div></form>
+<button id="testSale">Testar venda agora</button> <button id="stopSale" hidden>Parar repeti��o</button>
+<p class="note" id="personalStatus" role="status"></p></section>
 <div id="admin" hidden><section class="card"><small>PAINEL DE ENVIO</small><h2>Programar notificação</h2><form id="schedule">
 <label>Tipo de valor<select id="mode"><option value="fixed">Valor fixo</option><option value="range">Valor aleatório</option></select></label>
 <label><span id="minLabel">Valor (R$)</span><input id="min" type="number" min="0.01" max="9999999.99" step="0.01" value="97.00" required></label>
@@ -17,4 +24,4 @@
 <label>Repetir a cada (minutos)<input id="interval" type="number" min="0" max="525600" step="1" value="0" required><small>Zero para enviar uma vez</small></label>
 <div><button class="primary">Programar envio</button></div></form></section>
 <section class="card"><small>ATIVIDADE</small><h2>Fila de envios</h2><p id="count"></p><ul id="jobs"></ul><p id="last"></p></section></div>
-<output id="feedback" aria-live="polite"></output></main><script src="/app.js"></script></body></html>
+<output id="feedback" aria-live="polite"></output></main><script src="/app.js"></script><script src="/personal.js"></script></body></html>

@@ -15,6 +15,7 @@ function message(text) {
 async function api(url, method = 'GET', body) {
   const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json',
     ...(url.startsWith('/api/admin') ? { Authorization: 'Bearer ' + admin } : {}) }, body: JSON.stringify(body) });
+  if (!res.ok && res.status === 503) throw Error((await res.json()).error);
   if (!res.ok) throw Error(res.status === 400 ? 'Confira os dados informados.' : 'Falha na solicitaÃ§Ã£o (' + res.status + ').');
   return res;
 }
@@ -67,21 +68,32 @@ async function initPush() {
   await navigator.serviceWorker.register('/sw.js');
   const reg = await navigator.serviceWorker.ready;
   navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'sale') chime(); });
-  const existing = await reg.pushManager.getSubscription();
-  if (existing) { await api('/api/devices', 'POST', existing); active(); return; }
-  const { key } = await (await api('/api/key')).json();
   button.disabled = false;
   button.onclick = async () => {
     button.disabled = true;
     try {
-      if (await Notification.requestPermission() !== 'granted') throw Error('Permita notificaÃ§Ãµes nos ajustes deste app ou navegador.');
-      const bytes = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
-      await api('/api/devices', 'POST', sub); active();
-    } catch (e) { button.disabled = false; el('hint').textContent = e.message; }
+      if (await Notification.requestPermission() !== 'granted') throw Error('Permita notificações nos ajustes deste app ou navegador.');
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        const { key } = await (await api('/api/key')).json();
+        const bytes = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+      }
+      await api('/api/devices', 'POST', sub);
+      active();
+    } catch (e) {
+      button.disabled = false;
+      el('hint').textContent = e.message + ' Você pode testar uma venda ou programar alertas com o app aberto abaixo.';
+    }
   };
+  const sub = await reg.pushManager.getSubscription();
+  if (sub) { await api('/api/devices', 'POST', sub); active(); }
 }
-initPush().catch(() => el('hint').textContent = 'Falha ao preparar as notificaÃ§Ãµes. Recarregue para tentar novamente.');
+initPush().catch(e => {
+  el('hint').textContent = e.message + ' Os alertas com o app aberto estão disponíveis abaixo.';
+  button.disabled = false;
+  if (!button.onclick) button.onclick = () => location.reload();
+});
 function amount(id) { return Math.round(Number(el(id).value) * 100); }
 function preview() {
   const range = el('mode').value === 'range';

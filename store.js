@@ -9,7 +9,6 @@ const dir = process.env.DATA_DIR || path.resolve('data');
 const file = path.join(dir, 'notify.json');
 const blob = 'notify/state.json';
 function initial() {
-  if (hosted && !process.env.ADMIN_SECRET) throw Error('Configure ADMIN_SECRET.');
   return { keys: generateVAPIDKeys(), admin: hosted ? undefined : randomBytes(32).toString('hex'), devices: [], jobs: [], last: null };
 }
 function localSave(state) {
