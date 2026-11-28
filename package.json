@@ -1,0 +1,1 @@
+{"name":"lofypay-notify","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.js"},"engines":{"node":">=20"},"dependencies":{"@vercel/blob":"^2.9.0","express":"^5.3.0","web-push":"^4.0.0"},"overrides":{"zod":"4.6.6"}}

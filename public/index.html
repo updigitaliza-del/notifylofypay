@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151d"><title>LofyPay · Notificações</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="bar"><strong><img src="/icon.png" alt="">LofyPay</strong><button id="share">Compartilhar app ↗</button></div></header>
+<main><section class="hero"><div><small>CENTRAL DE NOTIFICAÇÕES</small><h1>Alertas de venda<span>.</span></h1><p>Receba simulações de vendas no seu celular.</p></div>
+<div class="preview"><small>PRÉVIA NO CELULAR</small><div class="banner"><img src="/icon.png" alt=""><div><b>LofyPay</b><br>Venda simulada de <strong id="preview">R$ 97,00</strong></div><em>agora</em></div></div></section>
+<section class="card"><small>DISPOSITIVO</small><h2>Notificações neste aparelho</h2>
+<p id="hint">Permita os alertas para receber as próximas vendas simuladas.</p>
+<button class="primary" id="subscribe">Ativar notificações</button> <button id="sound">Ativar som de venda ♪</button>
+<p class="note">O toque personalizado funciona com o app aberto. Em segundo plano, o aparelho controla o som.</p></section>
+<div id="admin" hidden><section class="card"><small>PAINEL DE ENVIO</small><h2>Programar notificação</h2><form id="schedule">
+<label>Tipo de valor<select id="mode"><option value="fixed">Valor fixo</option><option value="range">Valor aleatório</option></select></label>
+<label><span id="minLabel">Valor (R$)</span><input id="min" type="number" min="0.01" max="9999999.99" step="0.01" value="97.00" required></label>
+<label id="upper" hidden>Máximo (R$)<input id="max" type="number" min="0.01" max="9999999.99" step="0.01" value="197.00"></label>
+<label>Primeiro envio<input id="at" type="datetime-local"><small>Em branco para enviar agora</small></label>
+<label>Repetir a cada (minutos)<input id="interval" type="number" min="0" max="525600" step="1" value="0" required><small>Zero para enviar uma vez</small></label>
+<div><button class="primary">Programar envio</button></div></form></section>
+<section class="card"><small>ATIVIDADE</small><h2>Fila de envios</h2><p id="count"></p><ul id="jobs"></ul><p id="last"></p></section></div>
+<output id="feedback" aria-live="polite"></output></main><script src="/app.js"></script></body></html>
