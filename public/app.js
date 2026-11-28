@@ -22,7 +22,7 @@ async function api(url, method = 'GET', body) {
 el('share').onclick = async () => {
   const url = location.origin + '/';
   try {
-    if (navigator.share) await navigator.share({ title: 'LofyPay Â· Alertas simulados', url });
+    if (navigator.share) await navigator.share({ title: 'LofyPay Â· Alertas de venda', url });
     else { await navigator.clipboard.writeText(url); message('Link copiado.'); }
   } catch (e) { if (e.name !== 'AbortError') prompt('Copie o link do app', url); }
 };
@@ -72,7 +72,7 @@ async function initPush() {
   button.onclick = async () => {
     button.disabled = true;
     try {
-      if (await Notification.requestPermission() !== 'granted') throw Error('Permita notificações nos ajustes deste app ou navegador.');
+      if (await Notification.requestPermission() !== 'granted') throw Error('Permita notificaï¿½ï¿½es nos ajustes deste app ou navegador.');
       let sub = await reg.pushManager.getSubscription();
       if (!sub) {
         const { key } = await (await api('/api/key')).json();
@@ -83,14 +83,14 @@ async function initPush() {
       active();
     } catch (e) {
       button.disabled = false;
-      el('hint').textContent = e.message + ' Você pode testar uma venda ou programar alertas com o app aberto abaixo.';
+      el('hint').textContent = e.message + ' Vocï¿½ pode testar uma venda ou programar alertas com o app aberto abaixo.';
     }
   };
   const sub = await reg.pushManager.getSubscription();
   if (sub) { await api('/api/devices', 'POST', sub); active(); }
 }
 initPush().catch(e => {
-  el('hint').textContent = e.message + ' Os alertas com o app aberto estão disponíveis abaixo.';
+  el('hint').textContent = e.message + ' Os alertas com o app aberto estï¿½o disponï¿½veis abaixo.';
   button.disabled = false;
   if (!button.onclick) button.onclick = () => location.reload();
 });

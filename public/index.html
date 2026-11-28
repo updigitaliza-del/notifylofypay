@@ -3,10 +3,10 @@
 <meta name="theme-color" content="#17151d"><title>LofyPay · Notificações</title>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/style.css"></head>
 <body><header><div class="bar"><strong><img src="/icon.png" alt="">LofyPay</strong><button id="share">Compartilhar app ↗</button></div></header>
-<main><section class="hero"><div><small>CENTRAL DE NOTIFICAÇÕES</small><h1>Alertas de venda<span>.</span></h1><p>Receba simulações de vendas no seu celular.</p></div>
-<div class="preview"><small>PRÉVIA NO CELULAR</small><div class="banner"><img src="/icon.png" alt=""><div><b>LofyPay</b><br>Venda simulada de <strong id="preview">R$ 97,00</strong></div><em>agora</em></div></div></section>
+<main><section class="hero"><div><small>CENTRAL DE NOTIFICAÇÕES</small><h1>Alertas de venda<span>.</span></h1><p>Receba alertas de vendas no seu celular.</p></div>
+<div class="preview"><small>PRÉVIA NO CELULAR</small><div class="banner"><img src="/icon.png" alt=""><div><b>LofyPay</b><br>PIX recebido<br><strong id="preview">R$ 97,00</strong> · Checkout LofyPay</div><em>agora</em></div></div></section>
 <section class="card"><small>DISPOSITIVO</small><h2>Notificações neste aparelho</h2>
-<p id="hint">Permita os alertas para receber as próximas vendas simuladas.</p>
+<p id="hint">Permita os alertas para receber as próximas notificações de venda.</p>
 <button class="primary" id="subscribe">Ativar notificações</button> <button id="sound">Ativar som de venda ♪</button>
 <p class="note">O toque personalizado funciona com o app aberto. Em segundo plano, o aparelho controla o som.</p></section>
 <section class="card"><h2>Meus alertas</h2><form id="personal">
@@ -14,7 +14,7 @@
 <label>Tocar a cada (minutos)<input id="minutes" type="number" inputmode="numeric" min="1" max="10080" value="5" required></label>
 <label>Receber alertas<select id="delivery"><option value="local">Com o app aberto</option><option value="push">Mesmo com a tela bloqueada (push)</option></select></label>
 <div><button class="primary">Salvar intervalo</button></div></form>
-<button id="testSale">Testar venda agora</button> <button id="stopSale" hidden>Parar repeti��o</button>
+<button id="testSale">Testar venda agora</button> <button id="stopSale" hidden>Parar repeti��o</button>
 <p class="note" id="personalStatus" role="status"></p></section>
 <div id="admin" hidden><section class="card"><small>PAINEL DE ENVIO</small><h2>Programar notificação</h2><form id="schedule">
 <label>Tipo de valor<select id="mode"><option value="fixed">Valor fixo</option><option value="range">Valor aleatório</option></select></label>

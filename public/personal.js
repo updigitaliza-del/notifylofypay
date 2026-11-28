@@ -13,15 +13,16 @@ async function enableSaleSound() {
   el('sound').textContent = 'Desativar som ♪';
 }
 async function sale(cents) {
-  const body = 'Venda simulada de ' + money(cents);
-  message(body);
-  status(body + ' · ' + new Date().toLocaleTimeString('pt-BR'));
+  const body = money(cents) + ' · Checkout LofyPay';
+  const title = 'PIX recebido';
+  message(title + ' · ' + body);
+  status(title + ' · ' + body + ' · ' + new Date().toLocaleTimeString('pt-BR'));
   chime();
   if (window.Notification?.permission === 'granted' && navigator.serviceWorker) {
     const reg = await navigator.serviceWorker.getRegistration();
     if (reg?.active) {
-      try { await reg.showNotification('LofyPay', { body, icon: '/icon.png' }); }
-      catch { status(body + ' · Alerta exibido no app.'); }
+      try { await reg.showNotification(title, { body, icon: '/icon.png' }); }
+      catch { status(title + ' · ' + body + ' · Alerta exibido no app.'); }
     }
   }
 }
